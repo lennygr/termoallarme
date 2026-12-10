@@ -28,12 +28,9 @@ Generati automaticamente dal workflow sul simulatore iPhone 17 Pro.
 
 ## Installazione (PC Windows, Apple ID gratuito)
 
-1. Scarica l'ultimo `TermoAllarme.ipa`:
-   - da GitHub: scheda **Actions** › ultima esecuzione riuscita di "Build IPA" › artifact **TermoAllarme-ipa** (è uno zip che contiene l'.ipa);
-   - oppure da terminale, nella cartella del progetto:
-     ```bash
-     gh run download --repo lennygr/termoallarme --name TermoAllarme-ipa --dir build
-     ```
+1. Scarica l'ultimo `TermoAllarme.ipa` (non serve essere collegati a GitHub):
+   https://github.com/lennygr/termoallarme/releases/latest/download/TermoAllarme.ipa
+   Le build precedenti sono nella pagina **Releases** (tag `build-<numero>`).
 2. Collega l'iPhone al PC e installa l'.ipa con **Sideloadly** (come per le altre app), usando il tuo Apple ID gratuito.
 3. Sull'iPhone: Impostazioni › Generali › VPN e gestione dispositivi › fidati del tuo Apple ID.
 4. Se richiesto, attiva la **Modalità sviluppatore** (Impostazioni › Privacy e sicurezza).

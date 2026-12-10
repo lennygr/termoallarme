@@ -14,7 +14,7 @@ on:
         default: macos-26
 
 permissions:
-  contents: write   # per salvare gli screenshot in docs/screenshots
+  contents: write   # per salvare gli screenshot e pubblicare la Release con l'.ipa
 
 concurrency:
   group: build-ipa-${{ github.ref }}
@@ -126,6 +126,20 @@ jobs:
           fi
           zip -qry TermoAllarme.ipa Payload
           ls -lh TermoAllarme.ipa
+
+      - name: Pubblica l'IPA in una Release (build ${{ github.run_number }})
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" TermoAllarme.ipa \
+            --title "TermoAllarme build ${{ github.run_number }}" \
+            --notes "Build automatica del commit ${GITHUB_SHA::7}: compilazione e test superati. IPA non firmato: installalo con Sideloadly." \
+            --target "$GITHUB_SHA" --latest
+          URL="https://github.com/${{ github.repository }}/releases/download/$TAG/TermoAllarme.ipa"
+          echo "Link diretto: $URL"
+          echo "### Link diretto all'IPA: $URL" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
