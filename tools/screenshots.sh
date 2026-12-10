@@ -20,8 +20,13 @@ shot() {
     local locale=it_IT; [ "$lang" = en ] && locale=en_US
     xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true
     xcrun simctl launch "$UDID" "$BID" -AppleLanguages "($lang)" -AppleLocale "$locale" "$@" >/dev/null
-    sleep 5
-    xcrun simctl io "$UDID" screenshot "$OUT/$lang/$name.png" >/dev/null
+    # Riprova se lo schermo è ancora vuoto (l'app non ha finito di disegnare): una schermata vuota pesa < 85 KB.
+    for try in 1 2 3 4 5; do
+      sleep 4
+      xcrun simctl io "$UDID" screenshot "$OUT/$lang/$name.png" >/dev/null
+      [ "$(stat -f%z "$OUT/$lang/$name.png")" -gt 85000 ] && break
+      echo "  schermata vuota, riprovo ($try)"
+    done
     echo "$OUT/$lang/$name.png"
   done
 }
