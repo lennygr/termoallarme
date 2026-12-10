@@ -66,6 +66,9 @@ struct LockCircleView: View {
     var body: some View {
         Gauge(value: Double(entry.level.rawValue + 1), in: 0...4) {
             Text(WidgetText.shortTitle(entry.level, lang: lang))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .allowsTightening(true)
         } currentValueLabel: {
             LockSymbol(level: entry.level)
                 .widgetAccentable()
