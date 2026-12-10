@@ -5,5 +5,8 @@ Ogni volta che si crea un .ipa definitivo da provare (compilazione riuscita su m
 - se la sessione gira sul mio PC Windows, scaricalo anche in %USERPROFILE%\Downloads, senza sovrascrivere né cancellare file già presenti: se esiste già un file con lo stesso nome, aggiungi il numero di build;
 - se non hai accesso al mio PC, dimmelo e dammi solo il link.
 
+Il numero di build (CFBundleVersion, uguale per app e widget) deve crescere a ogni .ipa:
+il workflow lo imposta a `github.run_number`, lo stesso numero del tag della Release `build-<numero>`. Non fissarlo nel codice.
+
 Nota tecnica: il workflow `.github/workflows/build.yml` pubblica già da solo l'.ipa nella Release `build-<numero>`
 (link diretto: `https://github.com/lennygr/termoallarme/releases/download/build-<numero>/TermoAllarme.ipa`).

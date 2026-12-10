@@ -50,6 +50,12 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
                 .font(.subheadline)
+
+                Section {
+                } footer: {
+                    Text("Version \(Self.appVersion) (build \(Self.buildNumber))")
+                        .frame(maxWidth: .infinity)
+                }
             }
             .navigationTitle("Settings")
             .toolbar {
@@ -59,4 +65,7 @@ struct SettingsView: View {
             }
         }
     }
+
+    static let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+    static let buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
 }

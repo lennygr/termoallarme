@@ -20,6 +20,9 @@ concurrency:
   group: build-ipa-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  BUILD_NUMBER: ${{ github.run_number }}   # = tag della Release build-<numero>, cresce a ogni esecuzione
+
 jobs:
   build:
     runs-on: ${{ github.event.inputs.runner || 'macos-26' }}
@@ -68,6 +71,7 @@ jobs:
             -scheme TermoAllarme \
             -destination "id=$UDID" \
             -derivedDataPath build-test \
+            CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
             CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee xcodebuild-test.log | grep -E "Test (Case|Suite)|error:|Executed|\*\* TEST" || true
           grep -q "\*\* TEST SUCCEEDED \*\*" xcodebuild-test.log
@@ -81,6 +85,7 @@ jobs:
             -configuration Debug \
             -destination "id=$UDID" \
             -derivedDataPath build-sim \
+            CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
             2>&1 | tee xcodebuild-sim.log | grep -E "error:|\*\* BUILD" || true
           grep -q "\*\* BUILD SUCCEEDED \*\*" xcodebuild-sim.log
           tools/screenshots.sh "$UDID" build-sim/Build/Products/Debug-iphonesimulator/TermoAllarme.app
@@ -105,6 +110,7 @@ jobs:
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -121,6 +127,12 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/TermoAllarme.app Payload/
           ls Payload/TermoAllarme.app/PlugIns
+          # App e widget devono avere lo stesso numero di build, uguale a quello della Release.
+          for plist in Payload/TermoAllarme.app/Info.plist Payload/TermoAllarme.app/PlugIns/*.appex/Info.plist; do
+            v=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$plist")
+            echo "$plist -> build $v"
+            [ "$v" = "$BUILD_NUMBER" ] || { echo "::error::CFBundleVersion $v diverso da $BUILD_NUMBER in $plist"; exit 1; }
+          done
           # L'argomento di avvio per gli screenshot non deve esistere nell'app distribuita.
           if grep -q "ScreenshotLevel" Payload/TermoAllarme.app/TermoAllarme; then
             echo "::error::Codice screenshot presente nella build Release"; exit 1
@@ -133,7 +145,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="build-${{ github.run_number }}"
+          TAG="build-$BUILD_NUMBER"
           gh release create "$TAG" TermoAllarme.ipa \
             --title "TermoAllarme build ${{ github.run_number }}" \
             --notes "Build automatica del commit ${GITHUB_SHA::7}: compilazione e test superati. IPA non firmato: installalo con Sideloadly." \

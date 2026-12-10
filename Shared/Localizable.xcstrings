@@ -362,6 +362,16 @@
         }
       }
     },
+    "Version %@ (build %@)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione %1$@ (build %2$@)"
+          }
+        }
+      }
+    },
     "Warm": {
       "localizations": {
         "it": {
