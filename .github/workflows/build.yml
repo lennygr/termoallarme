@@ -1,0 +1,107 @@
+# Genera il progetto con XcodeGen, esegue i test sul simulatore e produce TermoAllarme.ipa NON firmato.
+# La firma la fa Sideloadly/AltStore sul PC con l'Apple ID gratuito.
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Mac di GitHub"
+        default: macos-26
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ${{ github.event.inputs.runner || 'macos-26' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode più recente
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Versioni
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Genera il progetto (XcodeGen)
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Test unitari sul simulatore
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devs = json.load(sys.stdin)["devices"]
+          best = None
+          for rt, items in devs.items():
+              if "iOS" not in rt: continue
+              ver = tuple(int(x) for x in rt.split("iOS-")[1].split("-"))
+              if ver < (26,): continue
+              for d in items:
+                  if d["name"].startswith("iPhone") and (best is None or ver > best[0]):
+                      best = (ver, d["udid"], d["name"])
+          print(best[1]); print(best, file=sys.stderr)')
+          xcodebuild test \
+            -project TermoAllarme.xcodeproj \
+            -scheme TermoAllarme \
+            -destination "id=$UDID" \
+            -derivedDataPath build-test \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee xcodebuild-test.log | grep -E "Test (Case|Suite)|error:|Executed|\*\* TEST" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" xcodebuild-test.log
+
+      - name: Compila (senza firma)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project TermoAllarme.xcodeproj \
+            -scheme TermoAllarme \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee xcodebuild.log
+
+      - name: Riassunto errori
+        if: failure()
+        run: |
+          cat xcodebuild-test.log xcodebuild.log 2>/dev/null | grep -E "error:" | sort -u | head -40 | sed 's/^/::error::/' || true
+          tail -20 xcodebuild-test.log 2>/dev/null | sed 's/^/::warning::/' || true
+
+      - name: Crea l'IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/TermoAllarme.app Payload/
+          ls Payload/TermoAllarme.app/PlugIns
+          zip -qry TermoAllarme.ipa Payload
+          ls -lh TermoAllarme.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TermoAllarme-ipa
+          path: TermoAllarme.ipa
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xcodebuild-log
+          path: xcodebuild*.log
+          retention-days: 7

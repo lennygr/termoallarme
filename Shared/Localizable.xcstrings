@@ -1,0 +1,426 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "1. Open Shortcuts › Automation › + (New Automation).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Apri Comandi Rapidi › Automazione › + (Nuova automazione)."
+          }
+        }
+      }
+    },
+    "2. Choose Battery Level › Rises Above 30%. Repeat for 40, 50, 60, 70, 80 and 90%: checks while charging.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Scegli Livello batteria › Sale sopra 30%. Ripeti per 40, 50, 60, 70, 80 e 90%: sono i controlli durante la ricarica."
+          }
+        }
+      }
+    },
+    "3. Choose Charger › Is Connected.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Scegli Caricatore › È collegato."
+          }
+        }
+      }
+    },
+    "4. Choose Time of Day for the hours when the phone is in the sun (e.g. every hour from 12 to 17, one automation per time).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. Scegli Ora del giorno per le ore in cui il telefono sta al sole (es. ogni ora dalle 12 alle 17, un'automazione per orario)."
+          }
+        }
+      }
+    },
+    "5. For each one: select Run Immediately and turn off Notify When Run.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5. Per ognuna: seleziona Esegui immediatamente e disattiva Notifica quando eseguito."
+          }
+        }
+      }
+    },
+    "6. As the action, choose TermoAllarme › Check iPhone temperature.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6. Come azione scegli TermoAllarme › Controlla temperatura iPhone."
+          }
+        }
+      }
+    },
+    "Alarm threshold": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soglia allarme"
+          }
+        }
+      }
+    },
+    "Automatic check": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllo automatico"
+          }
+        }
+      }
+    },
+    "Check iPhone temperature": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla temperatura iPhone"
+          }
+        }
+      }
+    },
+    "Check temperature": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla temperatura"
+          }
+        }
+      }
+    },
+    "Close heavy apps and lower the brightness": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi le app pesanti e abbassa la luminosità"
+          }
+        }
+      }
+    },
+    "Critical": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Critico"
+          }
+        }
+      }
+    },
+    "Don't put it in the fridge or freezer": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non metterlo in frigo o in freezer"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine"
+          }
+        }
+      }
+    },
+    "Hot": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molto caldo"
+          }
+        }
+      }
+    },
+    "Keep screen on": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni lo schermo acceso"
+          }
+        }
+      }
+    },
+    "Media volume is zero: the alarm will not be heard.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il volume multimediale è a zero: l'allarme non si sentirà."
+          }
+        }
+      }
+    },
+    "Move it to the shade": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettilo all'ombra"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normale"
+          }
+        }
+      }
+    },
+    "Notifications respect silent mode: with the ring/silent switch on silent you will only see the banner.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le notifiche rispettano la modalità silenziosa: con il telefono in silenzioso vedrai solo il banner."
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivato"
+          }
+        }
+      }
+    },
+    "Reads the iPhone thermal state and notifies you if it is too hot.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legge lo stato termico dell'iPhone e ti avvisa se è troppo caldo."
+          }
+        }
+      }
+    },
+    "Remove the case": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Togli la cover"
+          }
+        }
+      }
+    },
+    "STOP": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "STOP"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni"
+          }
+        }
+      }
+    },
+    "Shows the iPhone thermal state.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra lo stato termico dell'iPhone."
+          }
+        }
+      }
+    },
+    "Stop alarm": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferma allarme"
+          }
+        }
+      }
+    },
+    "Temperature alarm": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allarme temperatura"
+          }
+        }
+      }
+    },
+    "Temperature back to normal": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperatura tornata normale"
+          }
+        }
+      }
+    },
+    "Test alarm": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova allarme"
+          }
+        }
+      }
+    },
+    "Test notification": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova notifica"
+          }
+        }
+      }
+    },
+    "The test notification arrives after 5 seconds: you can lock the phone in the meantime. Notifications respect silent mode.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La notifica di prova arriva dopo 5 secondi: nel frattempo puoi bloccare il telefono. Le notifiche rispettano la modalità silenziosa."
+          }
+        }
+      }
+    },
+    "Unplug the charger": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stacca il caricatore"
+          }
+        }
+      }
+    },
+    "Updated": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiornato"
+          }
+        }
+      }
+    },
+    "Warm": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caldo"
+          }
+        }
+      }
+    },
+    "Warning threshold": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soglia avviso"
+          }
+        }
+      }
+    },
+    "When the screen is locked the app does not check the temperature.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A schermo bloccato l'app non controlla la temperatura."
+          }
+        }
+      }
+    },
+    "With the app closed, the check is done by the Shortcuts app. Create these personal automations:": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con l'app chiusa il controllo lo fa l'app Comandi Rapidi. Crea queste automazioni personali:"
+          }
+        }
+      }
+    },
+    "You can use and charge your iPhone again.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi di nuovo usare e caricare l'iPhone."
+          }
+        }
+      }
+    },
+    "iPhone is warming up": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone si sta scaldando"
+          }
+        }
+      }
+    },
+    "iPhone state: %@. Unplug the charger and move it to the shade.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato iPhone: %@. Stacca il caricatore e mettilo all'ombra."
+          }
+        }
+      }
+    },
+    "iPhone temperature": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperatura iPhone"
+          }
+        }
+      }
+    }
+  }
+}

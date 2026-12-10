@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "${applicationName} check temperature": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} controlla temperatura"
+          }
+        }
+      }
+    },
+    "Check temperature with ${applicationName}": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla temperatura con ${applicationName}"
+          }
+        }
+      }
+    }
+  }
+}

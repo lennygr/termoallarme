@@ -1,0 +1,88 @@
+name: TermoAllarme
+options:
+  bundleIdPrefix: com.leonardo
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+schemes:
+  TermoAllarme:
+    build:
+      targets:
+        TermoAllarme: all
+    test:
+      targets:
+        - TermoAllarmeTests
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  TermoAllarme:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - target: TermoAllarmeWidget
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: TermoAllarme
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, it]
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.termoallarme
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: NO
+
+  TermoAllarmeWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+      - path: Shared/Logic/ThermalLevel.swift
+      - path: Shared/UI
+      - path: Shared/Localizable.xcstrings
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: TermoAllarme
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, it]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.termoallarme.widget
+        SKIP_INSTALL: YES
+
+  TermoAllarmeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      - path: Shared/Logic
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.termoallarme.tests
+        GENERATE_INFOPLIST_FILE: YES
