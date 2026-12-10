@@ -26,6 +26,28 @@ Generati automaticamente dal workflow sul simulatore iPhone 17 Pro.
 |---|---|---|---|---|---|
 | <img src="docs/screenshots/en/1-normale.png" width="160"> | <img src="docs/screenshots/en/2-caldo.png" width="160"> | <img src="docs/screenshots/en/3-molto-caldo.png" width="160"> | <img src="docs/screenshots/en/4-critico.png" width="160"> | <img src="docs/screenshots/en/5-allarme.png" width="160"> | <img src="docs/screenshots/en/6-impostazioni.png" width="160"> |
 
+### Widget
+
+Anteprime generate dalle viste SwiftUI dei widget (test `WidgetPreviewTests`, in carica). Il tondo è mostrato in tinta unica, come sulla schermata di blocco.
+
+#### Italiano
+
+| Stato | Tondo (blocco) | Piccolo (Home) | Medio (Home) |
+|---|---|---|---|
+| Normale | <img src="docs/screenshots/widget/it/tondo-1-normale.png" width="80"> | <img src="docs/screenshots/widget/it/piccolo-1-normale.png" width="130"> | <img src="docs/screenshots/widget/it/medio-1-normale.png" width="270"> |
+| Caldo | <img src="docs/screenshots/widget/it/tondo-2-caldo.png" width="80"> | <img src="docs/screenshots/widget/it/piccolo-2-caldo.png" width="130"> | <img src="docs/screenshots/widget/it/medio-2-caldo.png" width="270"> |
+| Molto caldo | <img src="docs/screenshots/widget/it/tondo-3-molto-caldo.png" width="80"> | <img src="docs/screenshots/widget/it/piccolo-3-molto-caldo.png" width="130"> | <img src="docs/screenshots/widget/it/medio-3-molto-caldo.png" width="270"> |
+| Critico | <img src="docs/screenshots/widget/it/tondo-4-critico.png" width="80"> | <img src="docs/screenshots/widget/it/piccolo-4-critico.png" width="130"> | <img src="docs/screenshots/widget/it/medio-4-critico.png" width="270"> |
+
+#### English
+
+| Stato | Tondo (blocco) | Piccolo (Home) | Medio (Home) |
+|---|---|---|---|
+| Normale | <img src="docs/screenshots/widget/en/tondo-1-normale.png" width="80"> | <img src="docs/screenshots/widget/en/piccolo-1-normale.png" width="130"> | <img src="docs/screenshots/widget/en/medio-1-normale.png" width="270"> |
+| Caldo | <img src="docs/screenshots/widget/en/tondo-2-caldo.png" width="80"> | <img src="docs/screenshots/widget/en/piccolo-2-caldo.png" width="130"> | <img src="docs/screenshots/widget/en/medio-2-caldo.png" width="270"> |
+| Molto caldo | <img src="docs/screenshots/widget/en/tondo-3-molto-caldo.png" width="80"> | <img src="docs/screenshots/widget/en/piccolo-3-molto-caldo.png" width="130"> | <img src="docs/screenshots/widget/en/medio-3-molto-caldo.png" width="270"> |
+| Critico | <img src="docs/screenshots/widget/en/tondo-4-critico.png" width="80"> | <img src="docs/screenshots/widget/en/piccolo-4-critico.png" width="130"> | <img src="docs/screenshots/widget/en/medio-4-critico.png" width="270"> |
+
 ## Installazione (PC Windows, Apple ID gratuito)
 
 1. Scarica l'ultimo `TermoAllarme.ipa` (non serve essere collegati a GitHub):
@@ -48,8 +70,12 @@ Se l'app è già scaduta, si apre e si chiude subito: reinstallala e torna a fun
 
 ## Widget
 
-Tieni premuto sulla schermata di blocco (o sulla Home) › Personalizza › Aggiungi widget › TermoAllarme.
-Il widget mostra icona, colore, stato e ora dell'ultimo aggiornamento. iOS lo aggiorna circa ogni 15 minuti (decide iOS); ogni controllo da Comandi Rapidi lo aggiorna subito. Toccandolo si apre l'app.
+Due widget, entrambi chiamati **TermoAllarme - Stato del calore**:
+- **Schermata di blocco** (tondo): anello a livelli (Normale 1/4 … Critico pieno), termometro al centro, nome corto dello stato in basso.
+- **Home** (piccolo e medio, si cambia dal menu del widget): sfondo colorato per stato, termometro che si riempie, nome dello stato e un consiglio ("Tutto ok" se Normale).
+
+Per aggiungerli: tieni premuto sulla schermata di blocco (o sulla Home) › Personalizza › Aggiungi widget › TermoAllarme.
+Leggono lo stato direttamente; si aggiornano quando gira "Controlla temperatura iPhone", quando cambia lo stato con l'app aperta e circa ogni 15 minuti (decide iOS). Toccandoli si apre l'app.
 
 ## Controllo automatico con Comandi Rapidi
 

@@ -72,6 +72,16 @@
         }
       }
     },
+    "All good": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto ok"
+          }
+        }
+      }
+    },
     "Automatic check": {
       "localizations": {
         "it": {
@@ -138,6 +148,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fine"
+          }
+        }
+      }
+    },
+    "Heat level ring for the Lock Screen.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anello del livello di calore per la schermata di blocco."
+          }
+        }
+      }
+    },
+    "Heat status in color, with a tip.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato del calore a colori, con un consiglio."
           }
         }
       }
@@ -252,16 +282,6 @@
         }
       }
     },
-    "Shows the iPhone thermal state.": {
-      "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra lo stato termico dell'iPhone."
-          }
-        }
-      }
-    },
     "Stop alarm": {
       "localizations": {
         "it": {
@@ -288,6 +308,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Temperatura tornata normale"
+          }
+        }
+      }
+    },
+    "TermoAllarme - Heat status": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TermoAllarme - Stato del calore"
           }
         }
       }
@@ -328,16 +358,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stacca il caricatore"
-          }
-        }
-      }
-    },
-    "Updated": {
-      "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiornato"
           }
         }
       }
@@ -412,12 +432,66 @@
         }
       }
     },
-    "iPhone temperature": {
+    "short.critical": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Temperatura iPhone"
+            "value": "Crit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crit."
+          }
+        }
+      }
+    },
+    "short.hot": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "M. caldo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hot"
+          }
+        }
+      }
+    },
+    "short.normal": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norm."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "short.warm": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caldo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warm"
           }
         }
       }

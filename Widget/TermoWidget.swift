@@ -1,85 +1,68 @@
 import SwiftUI
+import UIKit
 import WidgetKit
 
-struct ThermalEntry: TimelineEntry {
-    let date: Date
-    let level: ThermalLevel
-}
-
-/// Legge thermalState direttamente (niente App Groups). iOS decide quando aggiornare: chiediamo circa 15 minuti.
+/// Legge thermalState direttamente (niente App Groups). Chiede un aggiornamento circa ogni 15 minuti (decide iOS).
+/// Si aggiorna anche da app e App Intent con WidgetCenter.shared.reloadAllTimelines().
 struct ThermalProvider: TimelineProvider {
     func placeholder(in context: Context) -> ThermalEntry {
-        ThermalEntry(date: .now, level: .normal)
+        ThermalEntry(date: .now, level: .normal, charging: false)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (ThermalEntry) -> Void) {
-        completion(ThermalEntry(date: .now, level: .current))
+        completion(Self.currentEntry())
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<ThermalEntry>) -> Void) {
-        let entry = ThermalEntry(date: .now, level: .current)
-        completion(Timeline(entries: [entry], policy: .after(.now.addingTimeInterval(15 * 60))))
+        completion(Timeline(entries: [Self.currentEntry()], policy: .after(.now.addingTimeInterval(15 * 60))))
+    }
+
+    static func currentEntry() -> ThermalEntry {
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        let battery = UIDevice.current.batteryState
+        return ThermalEntry(date: .now, level: .current, charging: battery == .charging || battery == .full)
     }
 }
 
-struct TermoWidgetView: View {
+/// Schermata di blocco: anello a livelli.
+struct TermoLockWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "TermoLockWidget", provider: ThermalProvider()) { entry in
+            LockCircleView(entry: entry)
+                .containerBackground(for: .widget) { AccessoryWidgetBackground() }
+        }
+        .configurationDisplayName("TermoAllarme - Heat status")
+        .description("Heat level ring for the Lock Screen.")
+        .supportedFamilies([.accessoryCircular])
+    }
+}
+
+/// Home: sfondo colorato, termometro e consiglio.
+struct TermoHomeWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "TermoHomeWidget", provider: ThermalProvider()) { entry in
+            HomeEntryView(entry: entry)
+        }
+        .configurationDisplayName("TermoAllarme - Heat status")
+        .description("Heat status in color, with a tip.")
+        .supportedFamilies([.systemSmall, .systemMedium])
+    }
+}
+
+private struct HomeEntryView: View {
     @Environment(\.widgetFamily) private var family
     let entry: ThermalEntry
 
     var body: some View {
-        switch family {
-        case .accessoryInline:
-            Label {
-                Text(entry.level.title)
-            } icon: {
-                Image(systemName: entry.level.symbol)
-            }
-        case .accessoryCircular:
-            ZStack {
-                AccessoryWidgetBackground()
-                VStack(spacing: 0) {
-                    Image(systemName: entry.level.symbol).font(.title3)
-                    Text(entry.date, style: .time).font(.system(size: 10)).minimumScaleFactor(0.6)
-                }
-            }
-        case .accessoryRectangular:
-            HStack {
-                Image(systemName: entry.level.symbol).font(.title)
-                VStack(alignment: .leading) {
-                    Text(entry.level.title).font(.headline)
-                    Text(entry.date, style: .time).font(.caption)
-                }
-            }
-        default:
-            VStack(spacing: 6) {
-                Image(systemName: entry.level.symbol)
-                    .font(.system(size: 50))
-                    .foregroundStyle(entry.level.color)
-                Text(entry.level.title).font(.headline)
-                HStack(spacing: 3) {
-                    Text("Updated")
-                    Text(entry.date, style: .time)
-                }
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-            }
-        }
-    }
-}
-
-struct TermoWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "TermoWidget", provider: ThermalProvider()) { entry in
-            TermoWidgetView(entry: entry)
-                .containerBackground(.fill.tertiary, for: .widget)
-        }
-        .configurationDisplayName("iPhone temperature")
-        .description("Shows the iPhone thermal state.")
-        .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline, .systemSmall])
+        HomeWidgetView(entry: entry, family: family)
+            .containerBackground(for: .widget) { HeatBackground(level: entry.level) }
     }
 }
 
 @main
 struct TermoWidgetBundle: WidgetBundle {
-    var body: some Widget { TermoWidget() }
+    var body: some Widget {
+        TermoLockWidget()
+        TermoHomeWidget()
+    }
 }

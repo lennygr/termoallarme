@@ -62,6 +62,7 @@ jobs:
       - name: Test unitari sul simulatore
         run: |
           set -o pipefail
+          export TEST_RUNNER_WIDGET_PREVIEW_DIR="$PWD/docs/screenshots/widget"
           xcodebuild test \
             -project TermoAllarme.xcodeproj \
             -scheme TermoAllarme \

@@ -61,6 +61,7 @@ targets:
     sources:
       - path: Widget
       - path: Shared/Logic/ThermalLevel.swift
+      - path: Shared/Logic/Advice.swift
       - path: Shared/UI
       - path: Shared/Localizable.xcstrings
     info:
@@ -82,6 +83,9 @@ targets:
     sources:
       - path: Tests
       - path: Shared/Logic
+      - path: Shared/UI
+      - path: Shared/Localizable.xcstrings
+      - path: Widget/WidgetViews.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.termoallarme.tests
