@@ -5,6 +5,8 @@ name: Build IPA
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/screenshots/**"
   workflow_dispatch:
     inputs:
       runner:
@@ -12,7 +14,7 @@ on:
         default: macos-26
 
 permissions:
-  contents: read
+  contents: write   # per salvare gli screenshot in docs/screenshots
 
 concurrency:
   group: build-ipa-${{ github.ref }}
@@ -40,9 +42,8 @@ jobs:
           brew install xcodegen
           xcodegen generate
 
-      - name: Test unitari sul simulatore
+      - name: Scegli il simulatore (iPhone 17 Pro)
         run: |
-          set -o pipefail
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           devs = json.load(sys.stdin)["devices"]
@@ -52,9 +53,15 @@ jobs:
               ver = tuple(int(x) for x in rt.split("iOS-")[1].split("-"))
               if ver < (26,): continue
               for d in items:
-                  if d["name"].startswith("iPhone") and (best is None or ver > best[0]):
-                      best = (ver, d["udid"], d["name"])
+                  rank = (d["name"] == "iPhone 17 Pro", ver)
+                  if d["name"].startswith("iPhone") and (best is None or rank > best[0]):
+                      best = (rank, d["udid"], d["name"])
           print(best[1]); print(best, file=sys.stderr)')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+
+      - name: Test unitari sul simulatore
+        run: |
+          set -o pipefail
           xcodebuild test \
             -project TermoAllarme.xcodeproj \
             -scheme TermoAllarme \
@@ -63,6 +70,29 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee xcodebuild-test.log | grep -E "Test (Case|Suite)|error:|Executed|\*\* TEST" || true
           grep -q "\*\* TEST SUCCEEDED \*\*" xcodebuild-test.log
+
+      - name: Screenshot dal simulatore
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project TermoAllarme.xcodeproj \
+            -scheme TermoAllarme \
+            -configuration Debug \
+            -destination "id=$UDID" \
+            -derivedDataPath build-sim \
+            2>&1 | tee xcodebuild-sim.log | grep -E "error:|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED \*\*" xcodebuild-sim.log
+          tools/screenshots.sh "$UDID" build-sim/Build/Products/Debug-iphonesimulator/TermoAllarme.app
+
+      - name: Salva gli screenshot nel repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          if git diff --cached --quiet; then echo "Screenshot invariati"; exit 0; fi
+          git commit -m "Aggiorna screenshot [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
       - name: Compila (senza firma)
         run: |
@@ -82,7 +112,7 @@ jobs:
       - name: Riassunto errori
         if: failure()
         run: |
-          cat xcodebuild-test.log xcodebuild.log 2>/dev/null | grep -E "error:" | sort -u | head -40 | sed 's/^/::error::/' || true
+          cat xcodebuild-test.log xcodebuild-sim.log xcodebuild.log 2>/dev/null | grep -E "error:" | sort -u | head -40 | sed 's/^/::error::/' || true
           tail -20 xcodebuild-test.log 2>/dev/null | sed 's/^/::warning::/' || true
 
       - name: Crea l'IPA
@@ -90,6 +120,10 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/TermoAllarme.app Payload/
           ls Payload/TermoAllarme.app/PlugIns
+          # L'argomento di avvio per gli screenshot non deve esistere nell'app distribuita.
+          if grep -q "ScreenshotLevel" Payload/TermoAllarme.app/TermoAllarme; then
+            echo "::error::Codice screenshot presente nella build Release"; exit 1
+          fi
           zip -qry TermoAllarme.ipa Payload
           ls -lh TermoAllarme.ipa
 
@@ -98,6 +132,13 @@ jobs:
           name: TermoAllarme-ipa
           path: TermoAllarme.ipa
           retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: docs/screenshots
+          retention-days: 7
 
       - uses: actions/upload-artifact@v4
         if: always()

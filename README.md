@@ -8,6 +8,24 @@ App per iPhone che avvisa quando il telefono si scalda (in ricarica o al sole), 
 - Widget per schermata di blocco e Home.
 - Italiano e inglese, secondo la lingua del telefono. Nessuna connessione di rete, nessun dato raccolto.
 
+## Screenshot
+
+Generati automaticamente dal workflow sul simulatore iPhone 17 Pro.
+
+<img src="docs/screenshots/icona.png" width="96" alt="Icona">
+
+### Italiano
+
+| Normale | Caldo | Molto caldo | Critico | Allarme con STOP | Impostazioni |
+|---|---|---|---|---|---|
+| <img src="docs/screenshots/it/1-normale.png" width="160"> | <img src="docs/screenshots/it/2-caldo.png" width="160"> | <img src="docs/screenshots/it/3-molto-caldo.png" width="160"> | <img src="docs/screenshots/it/4-critico.png" width="160"> | <img src="docs/screenshots/it/5-allarme.png" width="160"> | <img src="docs/screenshots/it/6-impostazioni.png" width="160"> |
+
+### English
+
+| Normale | Caldo | Molto caldo | Critico | Allarme con STOP | Impostazioni |
+|---|---|---|---|---|---|
+| <img src="docs/screenshots/en/1-normale.png" width="160"> | <img src="docs/screenshots/en/2-caldo.png" width="160"> | <img src="docs/screenshots/en/3-molto-caldo.png" width="160"> | <img src="docs/screenshots/en/4-critico.png" width="160"> | <img src="docs/screenshots/en/5-allarme.png" width="160"> | <img src="docs/screenshots/en/6-impostazioni.png" width="160"> |
+
 ## Installazione (PC Windows, Apple ID gratuito)
 
 1. Scarica l'ultimo `TermoAllarme.ipa`:
@@ -70,4 +88,5 @@ Si può anche dire a Siri: "Controlla temperatura con TermoAllarme".
 - Swift/SwiftUI, iOS 26+, solo iPhone verticale, nessuna libreria esterna.
 - `project.yml` (XcodeGen) genera il progetto; il workflow `.github/workflows/build.yml` gira su un Mac di GitHub: test unitari sul simulatore, compilazione e `.ipa` non firmato come artifact.
 - Logica separata dall'interfaccia in `Shared/Logic` (soglie, allarme, controllo da Comandi Rapidi), testata in `Tests/`.
+- Screenshot: `tools/screenshots.sh`, con argomenti di avvio (`-ScreenshotLevel` ecc.) compilati solo in Debug: non esistono nell'.ipa (il workflow lo verifica).
 - Suoni e icona sono generati da `tools/make_sounds.py` e `tools/make_icon.py` (nessun diritto d'autore).

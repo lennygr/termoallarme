@@ -10,15 +10,15 @@ struct CheckTemperatureIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
         let defaults = UserDefaults.standard
         let current = ThermalLevel.current
-        let previous = defaults.object(forKey: SettingsKey.lastCheckedLevel) as? Int
         let thresholds = Thresholds.load(from: defaults)
-
-        if let kind = BackgroundCheck.evaluate(current: current,
-                                               previous: previous.flatMap(ThermalLevel.init(rawValue:)),
-                                               thresholds: thresholds) {
+        let result = BackgroundCheck.evaluate(current: current,
+                                              previouslyAlerted: defaults.bool(forKey: SettingsKey.lastCheckAlerted),
+                                              thresholds: thresholds)
+        if let kind = result.notification {
             await Notifier.send(kind, level: current)
         }
         defaults.set(current.rawValue, forKey: SettingsKey.lastCheckedLevel)
+        defaults.set(result.alerted, forKey: SettingsKey.lastCheckAlerted)
         WidgetCenter.shared.reloadAllTimelines()
         return .result(value: String(localized: current.title))
     }

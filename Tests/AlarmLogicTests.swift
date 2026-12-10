@@ -96,21 +96,39 @@ final class AlarmEngineTests: XCTestCase {
 }
 
 final class BackgroundCheckTests: XCTestCase {
+    private func run(_ levels: [ThermalLevel], _ t: Thresholds = .default) -> [CheckNotification?] {
+        var alerted = false
+        return levels.map { level in
+            let r = BackgroundCheck.evaluate(current: level, previouslyAlerted: alerted, thresholds: t)
+            alerted = r.alerted
+            return r.notification
+        }
+    }
+
     func testEvaluate() {
-        let t = Thresholds.default
-        XCTAssertNil(BackgroundCheck.evaluate(current: .normal, previous: nil, thresholds: t))
-        XCTAssertNil(BackgroundCheck.evaluate(current: .normal, previous: .normal, thresholds: t))
-        XCTAssertEqual(BackgroundCheck.evaluate(current: .warm, previous: nil, thresholds: t), .warning)
-        XCTAssertEqual(BackgroundCheck.evaluate(current: .hot, previous: .normal, thresholds: t), .alarm)
-        XCTAssertEqual(BackgroundCheck.evaluate(current: .critical, previous: .hot, thresholds: t), .alarm)
-        XCTAssertEqual(BackgroundCheck.evaluate(current: .normal, previous: .hot, thresholds: t), .backToNormal)
-        XCTAssertEqual(BackgroundCheck.evaluate(current: .normal, previous: .warm, thresholds: t), .backToNormal)
+        XCTAssertEqual(run([.normal, .normal]), [nil, nil])
+        XCTAssertEqual(run([.warm]), [.warning])
+        XCTAssertEqual(run([.normal, .hot, .critical, .normal]), [nil, .alarm, .alarm, .backToNormal])
+        XCTAssertEqual(run([.warm, .normal, .normal]), [.warning, .backToNormal, nil], "back-to-normal only once")
     }
 
     func testWarningOffInBackground() {
         let t = Thresholds(warning: nil, alarm: .hot)
-        XCTAssertNil(BackgroundCheck.evaluate(current: .warm, previous: nil, thresholds: t))
-        XCTAssertNil(BackgroundCheck.evaluate(current: .normal, previous: .warm, thresholds: t))
+        XCTAssertEqual(run([.warm, .normal], t), [nil, nil], "nothing signalled, nothing to report")
+    }
+
+    func testBackToNormalAfterAlarmEvenIfLastCheckWasBelowThresholds() {
+        // Allarme, poi Caldo con avviso disattivato (nessuna notifica), poi Normale.
+        let t = Thresholds(warning: nil, alarm: .hot)
+        XCTAssertEqual(run([.hot, .warm, .normal], t), [.alarm, nil, .backToNormal])
+    }
+
+    func testAlertedFlagIsSaved() {
+        let t = Thresholds.default
+        XCTAssertTrue(BackgroundCheck.evaluate(current: .hot, previouslyAlerted: false, thresholds: t).alerted)
+        XCTAssertFalse(BackgroundCheck.evaluate(current: .normal, previouslyAlerted: true, thresholds: t).alerted)
+        XCTAssertTrue(BackgroundCheck.evaluate(current: .warm, previouslyAlerted: true,
+                                               thresholds: Thresholds(warning: nil, alarm: .hot)).alerted)
     }
 }
 

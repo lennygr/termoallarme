@@ -32,6 +32,7 @@ enum SettingsKey {
     static let alarm = "alarmThreshold"
     static let keepScreenOn = "keepScreenOn"
     static let lastCheckedLevel = "lastCheckedLevel"
+    static let lastCheckAlerted = "lastCheckAlerted"
     static let askedNotifications = "askedNotifications"
 }
 

@@ -64,6 +64,12 @@ struct ContentView: View {
         .onAppear { UIApplication.shared.isIdleTimerDisabled = keepScreenOn }
         .onChange(of: keepScreenOn) { _, on in UIApplication.shared.isIdleTimerDisabled = on }
         .task {
+            #if DEBUG
+            if ScreenshotMode.isActive {
+                showSettings = ScreenshotMode.showSettings
+                return
+            }
+            #endif
             if !askedNotifications {
                 askedNotifications = true
                 await Notifier.requestPermission()

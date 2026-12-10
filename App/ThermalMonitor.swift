@@ -51,7 +51,11 @@ final class ThermalMonitor {
     }
 
     func refresh() {
-        let newLevel = ThermalLevel.current
+        var newLevel = ThermalLevel.current
+        #if DEBUG
+        if let forced = ScreenshotMode.level { newLevel = forced }
+        if ScreenshotMode.silent { level = newLevel; return }
+        #endif
         let changed = newLevel != level
         level = newLevel
         perform(engine.update(newLevel))
@@ -114,9 +118,15 @@ final class ThermalMonitor {
     private func updateBattery() {
         let state = UIDevice.current.batteryState
         isCharging = state == .charging || state == .full
+        #if DEBUG
+        if ScreenshotMode.charging { isCharging = true }
+        #endif
     }
 
     private func updateVolume() {
         volumeIsZero = AVAudioSession.sharedInstance().outputVolume < 0.01
+        #if DEBUG
+        if ScreenshotMode.isActive { volumeIsZero = false }
+        #endif
     }
 }
