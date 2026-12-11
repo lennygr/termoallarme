@@ -42,7 +42,7 @@ struct HeatReading: TransientAppEntity {
     }
 
     var displayRepresentation: DisplayRepresentation {
-        HeatLevelAppEnum.caseDisplayRepresentations[level] ?? "\(number)"
+        HeatLevelAppEnum.caseDisplayRepresentations[level] ?? DisplayRepresentation(title: "\(number)")
     }
 }
 
