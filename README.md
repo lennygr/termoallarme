@@ -88,12 +88,20 @@ Per ogni automazione:
    - **Caricatore** › **È collegato**.
    - **Ora del giorno**, una per ogni orario in cui il telefono sta al sole (es. 12:00, 13:00 … 17:00).
 3. Seleziona **Esegui immediatamente** e disattiva **Notifica quando eseguito**.
-4. Avanti › **Nuova automazione vuota** › Aggiungi azione › cerca **TermoAllarme** › **Controlla temperatura iPhone**. Fine.
+4. Avanti › **Nuova automazione vuota** › Aggiungi azione:
+   - se hai aggiunto il **comando rapido condiviso** di TermoAllarme (pulsante "Aggiungi comando rapido" nell'app): **Esegui comando rapido** › scegli quel comando;
+   - altrimenti: cerca **TermoAllarme** › **Controlla temperatura iPhone**.
+
+   Fine.
 
 L'azione legge lo stato e:
 - alla soglia di allarme o oltre: notifica con suono di allarme;
 - alla soglia di avviso: notifica con suono breve;
 - se il controllo precedente era caldo e ora è Normale: notifica "Temperatura tornata normale".
+
+L'azione restituisce a Comandi Rapidi il **Livello calore** (Normale, Caldo, Molto caldo, Critico) e il **Numero (0-3)**, utilizzabili nei passaggi successivi. Il parametro **Avvisa con notifica** (attivo di default) permette di disattivare le notifiche dell'azione.
+
+In Impostazioni › Comandi Rapidi c'è il pulsante per aprire Comandi Rapidi sulle azioni di TermoAllarme e, quando sarà disponibile, quello per aggiungere il comando rapido condiviso.
 
 Le notifiche **rispettano la modalità silenziosa**: con il telefono in silenzioso vedi solo il banner. Il suono dell'allarme con l'app aperta, invece, si sente anche in silenzioso (se il volume multimediale non è a zero).
 

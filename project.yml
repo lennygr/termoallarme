@@ -90,6 +90,7 @@ targets:
       - path: Shared/UI
       - path: Shared/Localizable.xcstrings
       - path: Widget/WidgetViews.swift
+      - path: App/HeatIntentTypes.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.termoallarme.tests

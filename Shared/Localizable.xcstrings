@@ -52,12 +52,52 @@
         }
       }
     },
+    "6. As the action, choose Run Shortcut and select the shared TermoAllarme shortcut (add it with the button above). If you haven't added it, choose TermoAllarme › Check iPhone temperature.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6. Come azione scegli Esegui comando rapido e seleziona il comando rapido condiviso di TermoAllarme (aggiungilo con il pulsante qui sopra). Se non l'hai aggiunto, scegli TermoAllarme › Controlla temperatura iPhone."
+          }
+        }
+      }
+    },
+    "6. As the action, choose Run Shortcut and select the shared TermoAllarme shortcut you added.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6. Come azione scegli Esegui comando rapido e seleziona il comando rapido condiviso di TermoAllarme che hai aggiunto."
+          }
+        }
+      }
+    },
     "6. As the action, choose TermoAllarme › Check iPhone temperature.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "6. Come azione scegli TermoAllarme › Controlla temperatura iPhone."
+          }
+        }
+      }
+    },
+    "Add shortcut": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi comando rapido"
+          }
+        }
+      }
+    },
+    "Add the shared shortcut: it checks the temperature and is ready for automations.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi il comando rapido condiviso: controlla la temperatura ed è pronto per le automazioni."
           }
         }
       }
@@ -112,6 +152,16 @@
         }
       }
     },
+    "Close": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi"
+          }
+        }
+      }
+    },
     "Close heavy apps and lower the brightness": {
       "localizations": {
         "it": {
@@ -148,6 +198,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fine"
+          }
+        }
+      }
+    },
+    "Heat check": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllo calore"
+          }
+        }
+      }
+    },
+    "Heat level": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livello calore"
           }
         }
       }
@@ -192,6 +262,16 @@
         }
       }
     },
+    "Level": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livello"
+          }
+        }
+      }
+    },
     "Media volume is zero: the alarm will not be heard.": {
       "localizations": {
         "it": {
@@ -228,6 +308,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le notifiche rispettano la modalità silenziosa: con il telefono in silenzioso vedrai solo il banner."
+          }
+        }
+      }
+    },
+    "Number (0-3)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numero (0-3)"
           }
         }
       }
@@ -272,12 +362,32 @@
         }
       }
     },
+    "Send notification": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvisa con notifica"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Impostazioni"
+          }
+        }
+      }
+    },
+    "Shortcuts": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comandi Rapidi"
           }
         }
       }
@@ -502,6 +612,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warm"
+          }
+        }
+      }
+    },
+    "shortcut.done": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fatto"
           }
         }
       }

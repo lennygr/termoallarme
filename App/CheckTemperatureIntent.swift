@@ -1,26 +1,23 @@
 import AppIntents
 import WidgetKit
 
-/// Azione di Comandi Rapidi: gira senza aprire l'app.
+/// Azione di Comandi Rapidi: gira senza aprire l'app e restituisce il livello di calore.
 struct CheckTemperatureIntent: AppIntent {
     static let title: LocalizedStringResource = "Check iPhone temperature"
     static let description = IntentDescription("Reads the iPhone thermal state and notifies you if it is too hot.")
     static let openAppWhenRun = false
 
-    func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        let defaults = UserDefaults.standard
+    @Parameter(title: "Send notification", default: true)
+    var notify: Bool
+
+    func perform() async throws -> some IntentResult & ReturnsValue<HeatReading> {
         let current = ThermalLevel.current
-        let thresholds = Thresholds.load(from: defaults)
-        let result = BackgroundCheck.evaluate(current: current,
-                                              previouslyAlerted: defaults.bool(forKey: SettingsKey.lastCheckAlerted),
-                                              thresholds: thresholds)
-        if let kind = result.notification {
+        let check = TemperatureCheck.run(current: current, notify: notify, defaults: .standard)
+        if let kind = check.notification {
             await Notifier.send(kind, level: current)
         }
-        defaults.set(current.rawValue, forKey: SettingsKey.lastCheckedLevel)
-        defaults.set(result.alerted, forKey: SettingsKey.lastCheckAlerted)
         WidgetCenter.shared.reloadAllTimelines()
-        return .result(value: String(localized: current.title))
+        return .result(value: check.reading)
     }
 }
 

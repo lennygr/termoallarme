@@ -34,6 +34,8 @@ enum SettingsKey {
     static let lastCheckedLevel = "lastCheckedLevel"
     static let lastCheckAlerted = "lastCheckAlerted"
     static let askedNotifications = "askedNotifications"
+    static let sharedShortcutDismissed = "sharedShortcutDismissed"
+    static let sharedShortcutAdded = "sharedShortcutAdded"
 }
 
 /// Soglie attive: quando avvisare e quando suonare l'allarme.
