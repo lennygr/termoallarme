@@ -45,15 +45,3 @@ struct HeatReading: TransientAppEntity {
         HeatLevelAppEnum.caseDisplayRepresentations[level] ?? DisplayRepresentation(title: "\(number)")
     }
 }
-
-/// Logica dell'azione senza effetti di sistema (testabile): legge le soglie, decide la notifica, salva lo stato.
-enum TemperatureCheck {
-    static func run(current: ThermalLevel, notify: Bool, defaults: UserDefaults) -> (reading: HeatReading, notification: CheckNotification?) {
-        let result = BackgroundCheck.evaluate(current: current,
-                                              previouslyAlerted: defaults.bool(forKey: SettingsKey.lastCheckAlerted),
-                                              thresholds: Thresholds.load(from: defaults))
-        defaults.set(current.rawValue, forKey: SettingsKey.lastCheckedLevel)
-        defaults.set(result.alerted, forKey: SettingsKey.lastCheckAlerted)
-        return (HeatReading(level: current), notify ? result.notification : nil)
-    }
-}

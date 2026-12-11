@@ -82,6 +82,16 @@
         }
       }
     },
+    "Action:": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azione:"
+          }
+        }
+      }
+    },
     "Add shortcut": {
       "localizations": {
         "it": {
@@ -128,6 +138,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Controllo automatico"
+          }
+        }
+      }
+    },
+    "Background update": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiornamento in background"
+          }
+        }
+      }
+    },
+    "Battery rises above": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteria sale sopra"
+          }
+        }
+      }
+    },
+    "Charger is connected": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caricatore collegato"
           }
         }
       }
@@ -262,12 +302,52 @@
         }
       }
     },
+    "Last check": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo controllo"
+          }
+        }
+      }
+    },
     "Level": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Livello"
+          }
+        }
+      }
+    },
+    "Live Activities are turned off for TermoAllarme in the iOS Settings app.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Live Activity sono disattivate per TermoAllarme nell'app Impostazioni di iOS."
+          }
+        }
+      }
+    },
+    "Live Activity on the Lock Screen and in the Dynamic Island. iOS ends it after 8 hours: 30 minutes before, a notification reminds you to reopen the app.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Activity sulla schermata di blocco e nella Dynamic Island. iOS la chiude dopo 8 ore: 30 minuti prima una notifica ti ricorda di riaprire l'app."
+          }
+        }
+      }
+    },
+    "Lock Screen monitoring": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monitoraggio sulla schermata di blocco"
           }
         }
       }
@@ -332,6 +412,26 @@
         }
       }
     },
+    "Open Shortcuts": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Comandi Rapidi"
+          }
+        }
+      }
+    },
+    "Open TermoAllarme again to keep monitoring.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riapri TermoAllarme per continuare il monitoraggio."
+          }
+        }
+      }
+    },
     "Reads the iPhone thermal state and notifies you if it is too hot.": {
       "localizations": {
         "it": {
@@ -342,12 +442,32 @@
         }
       }
     },
+    "Recommended automations": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automazioni consigliate"
+          }
+        }
+      }
+    },
     "Remove the case": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Togli la cover"
+          }
+        }
+      }
+    },
+    "Run Shortcut": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esegui comando rapido"
           }
         }
       }
@@ -388,6 +508,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comandi Rapidi"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferma"
           }
         }
       }
@@ -452,12 +592,42 @@
         }
       }
     },
+    "The app also asks iOS to check in the background about every 15 minutes. iOS decides if and when to run it: it is not guaranteed, so the Shortcuts automations remain the reliable check.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app chiede anche a iOS di controllare in background circa ogni 15 minuti. È iOS a decidere se e quando farlo: non è garantito, quindi le automazioni di Comandi Rapidi restano il controllo affidabile."
+          }
+        }
+      }
+    },
     "The test notification arrives after 5 seconds: you can lock the phone in the meantime. Notifications respect silent mode.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "La notifica di prova arriva dopo 5 secondi: nel frattempo puoi bloccare il telefono. Le notifiche rispettano la modalità silenziosa."
+          }
+        }
+      }
+    },
+    "Tick the ones you have created in the Shortcuts app.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spunta quelle che hai creato nell'app Comandi Rapidi."
+          }
+        }
+      }
+    },
+    "Time of day (sun)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora del giorno (sole)"
           }
         }
       }
@@ -628,6 +798,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fatto"
+          }
+        }
+      }
+    },
+    "source.app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        }
+      }
+    },
+    "source.background": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In background"
+          }
+        }
+      }
+    },
+    "source.shortcuts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comandi Rapidi"
           }
         }
       }

@@ -30,4 +30,23 @@ enum Notifier {
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
         try? await UNUserNotificationCenter.current().add(request)
     }
+
+    /// Promemoria prima che iOS chiuda la Live Activity (8 ore): notifica normale, suono predefinito,
+    /// una sola in sospeso alla volta.
+    static func scheduleLiveActivityReminder(at date: Date) async {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [LiveActivityPolicy.reminderID])
+        let delay = date.timeIntervalSinceNow
+        guard delay > 1 else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "TermoAllarme"
+        content.body = String(localized: "Open TermoAllarme again to keep monitoring.")
+        content.sound = .default
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
+        try? await center.add(UNNotificationRequest(identifier: LiveActivityPolicy.reminderID, content: content, trigger: trigger))
+    }
+
+    static func cancelLiveActivityReminder() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [LiveActivityPolicy.reminderID])
+    }
 }

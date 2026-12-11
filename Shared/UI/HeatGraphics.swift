@@ -11,7 +11,9 @@ struct HeatBackground: View {
         LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
-    private var colors: [Color] {
+    private var colors: [Color] { Self.colors(for: level) }
+
+    static func colors(for level: ThermalLevel) -> [Color] {
         switch level {
         case .normal: return [Color(red: 0.30, green: 0.75, blue: 0.40), Color(red: 0.08, green: 0.50, blue: 0.28)]
         case .warm: return [Color(red: 0.96, green: 0.78, blue: 0.18), Color(red: 0.86, green: 0.56, blue: 0.02)]

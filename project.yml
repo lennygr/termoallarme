@@ -51,6 +51,15 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+        # Unica modalità in background consentita: Background fetch (BGAppRefreshTask).
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.leonardo.termoallarme.refresh
+    # App Groups (account a pagamento): entitlement già pronto in App/TermoAllarme.entitlements.
+    # Per attivarli vedi CLAUDE.md: aggiungere qui sotto in settings.base
+    #   CODE_SIGN_ENTITLEMENTS: App/TermoAllarme.entitlements
+    # e mettere AppConfig.appGroupEnabled = true. Finché è false NON collegarli (la firma gratuita fallirebbe).
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.termoallarme
@@ -62,10 +71,7 @@ targets:
     platform: iOS
     sources:
       - path: Widget
-      - path: Shared/Logic/ThermalLevel.swift
-      - path: Shared/Logic/Advice.swift
-      - path: Shared/UI
-      - path: Shared/Localizable.xcstrings
+      - path: Shared
     info:
       path: Widget/Info.plist
       properties:
@@ -76,6 +82,8 @@ targets:
         CFBundleLocalizations: [en, it]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    # App Groups: entitlement pronto in Widget/TermoAllarmeWidget.entitlements, NON collegato
+    # (CODE_SIGN_ENTITLEMENTS: Widget/TermoAllarmeWidget.entitlements quando si attivano, vedi CLAUDE.md).
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.termoallarme.widget
@@ -89,7 +97,10 @@ targets:
       - path: Shared/Logic
       - path: Shared/UI
       - path: Shared/Localizable.xcstrings
+      - path: Shared/AppConfig.swift
+      - path: Shared/LiveActivity
       - path: Widget/WidgetViews.swift
+      - path: Widget/LiveActivityViews.swift
       - path: App/HeatIntentTypes.swift
     settings:
       base:

@@ -6,7 +6,7 @@ import WidgetKit
 /// Si aggiorna anche da app e App Intent con WidgetCenter.shared.reloadAllTimelines().
 struct ThermalProvider: TimelineProvider {
     func placeholder(in context: Context) -> ThermalEntry {
-        ThermalEntry(date: .now, level: .normal, charging: false)
+        ThermalEntry(date: .now, level: .normal, charging: false, lastCheck: nil)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (ThermalEntry) -> Void) {
@@ -20,7 +20,10 @@ struct ThermalProvider: TimelineProvider {
     static func currentEntry() -> ThermalEntry {
         UIDevice.current.isBatteryMonitoringEnabled = true
         let battery = UIDevice.current.batteryState
-        return ThermalEntry(date: .now, level: .current, charging: battery == .charging || battery == .full)
+        // Con l'App Group attivo il widget legge anche l'ultimo controllo salvato da app, Comandi Rapidi e background.
+        let lastCheck = AppConfig.appGroupEnabled ? SharedStore.shared.lastCheck : nil
+        return ThermalEntry(date: .now, level: .current, charging: battery == .charging || battery == .full,
+                            lastCheck: lastCheck)
     }
 }
 
@@ -64,5 +67,6 @@ struct TermoWidgetBundle: WidgetBundle {
     var body: some Widget {
         TermoLockWidget()
         TermoHomeWidget()
+        HeatLiveActivity()
     }
 }

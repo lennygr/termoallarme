@@ -7,6 +7,8 @@ struct ThermalEntry: TimelineEntry {
     let date: Date
     let level: ThermalLevel
     let charging: Bool
+    /// Ultimo controllo salvato (solo con App Group attivo; oggi sempre nil).
+    var lastCheck: LastCheck? = nil
 }
 
 /// Testi del widget. `lang` serve solo alle anteprime dei test; nil = lingua del telefono.
@@ -119,6 +121,16 @@ struct HomeWidgetView: View {
                         Text(tip)
                             .font(.system(size: 17, weight: .semibold))
                             .lineLimit(2)
+                        if let lastCheck = entry.lastCheck {
+                            HStack(spacing: 4) {
+                                Text(WidgetText.string("Last check", english: "Last check", lang: lang))
+                                Text(lastCheck.date, style: .time)
+                                Text(verbatim: "· " + WidgetText.source(lastCheck.source, lang: lang))
+                            }
+                            .font(.caption)
+                            .opacity(0.85)
+                            .lineLimit(1)
+                        }
                     }
                     Spacer(minLength: 0)
                 }

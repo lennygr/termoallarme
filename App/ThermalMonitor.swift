@@ -14,7 +14,7 @@ final class ThermalMonitor {
     private(set) var isTestRinging = false
     var isRinging: Bool { engine.isRinging || isTestRinging }
 
-    private var engine = AlarmEngine(thresholds: Thresholds.load(from: .standard))
+    private var engine = AlarmEngine(thresholds: SharedStore.shared.thresholds)
     @ObservationIgnored private let sound = SoundPlayer()
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private var volumeObservation: NSKeyValueObservation?
@@ -39,7 +39,11 @@ final class ThermalMonitor {
                     SoundPlayer.configureSession()
                     self?.updateVolume()
                     self?.refresh()
+                    await self?.startLiveActivityIfEnabled()
                 }
+            },
+            center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { _ in
+                BackgroundTaskRunner.schedule()
             },
         ]
         volumeObservation = AVAudioSession.sharedInstance().observe(\.outputVolume, options: [.new]) { [weak self] _, _ in
@@ -59,10 +63,24 @@ final class ThermalMonitor {
         let changed = newLevel != level
         level = newLevel
         perform(engine.update(newLevel))
+        let store = SharedStore.shared
+        store.record(LastCheck(date: .now, level: newLevel, source: .app))
         if changed {
-            UserDefaults.standard.set(newLevel.rawValue, forKey: SettingsKey.lastCheckedLevel)
             WidgetCenter.shared.reloadAllTimelines()
+            if store.liveActivityEnabled {
+                Task { await LiveActivityController.update(level: newLevel, check: store.lastCheck) }
+            }
         }
+    }
+
+    /// Avvia (o riusa) la Live Activity all'apertura dell'app, se il monitoraggio è attivo.
+    func startLiveActivityIfEnabled() async {
+        #if DEBUG
+        if ScreenshotMode.isActive { return }
+        #endif
+        let store = SharedStore.shared
+        guard store.liveActivityEnabled else { return }
+        await LiveActivityController.startOrReuse(level: level, check: store.lastCheck)
     }
 
     func stop() {
@@ -83,7 +101,7 @@ final class ThermalMonitor {
     }
 
     private func settingsChanged() {
-        let thresholds = Thresholds.load(from: .standard)
+        let thresholds = SharedStore.shared.thresholds
         guard thresholds != engine.thresholds else { return }
         perform(engine.apply(thresholds))
     }

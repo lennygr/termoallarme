@@ -31,21 +31,23 @@ final class IntentResultTests: XCTestCase {
         }
     }
 
-    func testRunReturnsReadingAndNotification() {
-        let hot = TemperatureCheck.run(current: .hot, notify: true, defaults: defaults)
-        XCTAssertEqual(hot.reading.number, 2)
+    func testRunReturnsLevelAndNotification() {
+        let store = SharedStore(defaults: defaults)
+        let hot = TemperatureCheck.run(current: .hot, notify: true, source: .shortcuts, store: store)
+        XCTAssertEqual(HeatReading(level: hot.level).number, 2)
         XCTAssertEqual(hot.notification, .alarm)
-        let normal = TemperatureCheck.run(current: .normal, notify: true, defaults: defaults)
-        XCTAssertEqual(normal.reading.level, .normal)
+        let normal = TemperatureCheck.run(current: .normal, notify: true, source: .shortcuts, store: store)
+        XCTAssertEqual(HeatReading(level: normal.level).level, .normal)
         XCTAssertEqual(normal.notification, .backToNormal)
+        XCTAssertEqual(store.lastCheck?.source, .shortcuts)
     }
 
     func testNotifyOffSendsNothingButStillSavesState() {
-        let hot = TemperatureCheck.run(current: .hot, notify: false, defaults: defaults)
+        let store = SharedStore(defaults: defaults)
+        let hot = TemperatureCheck.run(current: .hot, notify: false, source: .shortcuts, store: store)
         XCTAssertNil(hot.notification)
-        XCTAssertEqual(hot.reading.level, .hot)
-        XCTAssertEqual(defaults.integer(forKey: SettingsKey.lastCheckedLevel), 2)
+        XCTAssertEqual(store.lastCheckedLevel, .hot)
         // Il controllo successivo con notifica attiva sa che era caldo.
-        XCTAssertEqual(TemperatureCheck.run(current: .normal, notify: true, defaults: defaults).notification, .backToNormal)
+        XCTAssertEqual(TemperatureCheck.run(current: .normal, notify: true, source: .shortcuts, store: store).notification, .backToNormal)
     }
 }

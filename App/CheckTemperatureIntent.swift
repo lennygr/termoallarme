@@ -12,12 +12,16 @@ struct CheckTemperatureIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<HeatReading> {
         let current = ThermalLevel.current
-        let check = TemperatureCheck.run(current: current, notify: notify, defaults: .standard)
+        let store = SharedStore.shared
+        let check = TemperatureCheck.run(current: current, notify: notify, source: .shortcuts, store: store)
         if let kind = check.notification {
             await Notifier.send(kind, level: current)
         }
         WidgetCenter.shared.reloadAllTimelines()
-        return .result(value: check.reading)
+        if store.liveActivityEnabled {
+            await LiveActivityController.update(level: current, check: store.lastCheck)
+        }
+        return .result(value: HeatReading(level: current))
     }
 }
 

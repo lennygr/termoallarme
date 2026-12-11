@@ -5,7 +5,8 @@ App per iPhone che avvisa quando il telefono si scalda (in ricarica o al sole), 
 - Legge solo lo stato termico di iOS (`ProcessInfo.thermalState`): **Normale, Caldo, Molto caldo, Critico**. iOS non fornisce i gradi.
 - Con l'app aperta: avviso (banner + suono breve) e allarme (suono tipo sveglia in loop, anche in modalità silenziosa) con pulsante STOP.
 - Con l'app chiusa: azione di Comandi Rapidi **"Controlla temperatura iPhone"**, da avviare con automazioni personali.
-- Widget per schermata di blocco e Home.
+- Widget per schermata di blocco e Home, Live Activity "Monitoraggio calore" (schermata di blocco e Dynamic Island).
+- Aggiornamento in background (solo "Background fetch"): iOS decide quando eseguirlo, non è garantito.
 - Italiano e inglese, secondo la lingua del telefono. Nessuna connessione di rete, nessun dato raccolto.
 
 ## Screenshot
@@ -48,6 +49,28 @@ Anteprime generate dalle viste SwiftUI dei widget (test `WidgetPreviewTests`, in
 | Molto caldo | <img src="docs/screenshots/widget/en/tondo-3-molto-caldo.png" width="80"> | <img src="docs/screenshots/widget/en/piccolo-3-molto-caldo.png" width="130"> | <img src="docs/screenshots/widget/en/medio-3-molto-caldo.png" width="270"> |
 | Critico | <img src="docs/screenshots/widget/en/tondo-4-critico.png" width="80"> | <img src="docs/screenshots/widget/en/piccolo-4-critico.png" width="130"> | <img src="docs/screenshots/widget/en/medio-4-critico.png" width="270"> |
 
+### Live Activity
+
+Anteprime generate dalle viste SwiftUI della Live Activity (test `WidgetPreviewTests`). La Dynamic Island è simulata (capsula nera) con le stesse viste usate nelle regioni reali.
+
+#### Italiano
+
+| Stato | Schermata di blocco | Dynamic Island compatta | Dynamic Island estesa |
+|---|---|---|---|
+| Normale | <img src="docs/screenshots/live/it/blocco-1-normale.png" width="260"> | <img src="docs/screenshots/live/it/isola-compatta-1-normale.png" width="180"> | <img src="docs/screenshots/live/it/isola-estesa-1-normale.png" width="260"> |
+| Caldo | <img src="docs/screenshots/live/it/blocco-2-caldo.png" width="260"> | <img src="docs/screenshots/live/it/isola-compatta-2-caldo.png" width="180"> | <img src="docs/screenshots/live/it/isola-estesa-2-caldo.png" width="260"> |
+| Molto caldo | <img src="docs/screenshots/live/it/blocco-3-molto-caldo.png" width="260"> | <img src="docs/screenshots/live/it/isola-compatta-3-molto-caldo.png" width="180"> | <img src="docs/screenshots/live/it/isola-estesa-3-molto-caldo.png" width="260"> |
+| Critico | <img src="docs/screenshots/live/it/blocco-4-critico.png" width="260"> | <img src="docs/screenshots/live/it/isola-compatta-4-critico.png" width="180"> | <img src="docs/screenshots/live/it/isola-estesa-4-critico.png" width="260"> |
+
+#### English
+
+| Stato | Schermata di blocco | Dynamic Island compatta | Dynamic Island estesa |
+|---|---|---|---|
+| Normale | <img src="docs/screenshots/live/en/blocco-1-normale.png" width="260"> | <img src="docs/screenshots/live/en/isola-compatta-1-normale.png" width="180"> | <img src="docs/screenshots/live/en/isola-estesa-1-normale.png" width="260"> |
+| Caldo | <img src="docs/screenshots/live/en/blocco-2-caldo.png" width="260"> | <img src="docs/screenshots/live/en/isola-compatta-2-caldo.png" width="180"> | <img src="docs/screenshots/live/en/isola-estesa-2-caldo.png" width="260"> |
+| Molto caldo | <img src="docs/screenshots/live/en/blocco-3-molto-caldo.png" width="260"> | <img src="docs/screenshots/live/en/isola-compatta-3-molto-caldo.png" width="180"> | <img src="docs/screenshots/live/en/isola-estesa-3-molto-caldo.png" width="260"> |
+| Critico | <img src="docs/screenshots/live/en/blocco-4-critico.png" width="260"> | <img src="docs/screenshots/live/en/isola-compatta-4-critico.png" width="180"> | <img src="docs/screenshots/live/en/isola-estesa-4-critico.png" width="260"> |
+
 ## Installazione (PC Windows, Apple ID gratuito)
 
 1. Scarica l'ultimo `TermoAllarme.ipa` (non serve essere collegati a GitHub):
@@ -77,9 +100,24 @@ Due widget, entrambi chiamati **TermoAllarme - Stato del calore**:
 Per aggiungerli: tieni premuto sulla schermata di blocco (o sulla Home) › Personalizza › Aggiungi widget › TermoAllarme.
 Leggono lo stato direttamente; si aggiornano quando gira "Controlla temperatura iPhone", quando cambia lo stato con l'app aperta e circa ogni 15 minuti (decide iOS). Toccandoli si apre l'app.
 
+## Live Activity "Monitoraggio calore"
+
+- Parte da sola aprendo l'app (se **Monitoraggio sulla schermata di blocco** è attivo nelle Impostazioni, attivo di default); se ce n'è già una la riusa.
+- Schermata di blocco: termometro, stato, consiglio, ora dell'ultimo controllo e fonte (App, Comandi Rapidi, In background).
+- Dynamic Island: compatta (icona + stato corto) ed estesa (stato, consiglio, ora dell'ultimo controllo).
+- Si aggiorna con l'app aperta, con l'azione "Controlla temperatura iPhone" e con l'aggiornamento in background.
+- iOS la chiude dopo **8 ore**: 30 minuti prima arriva una notifica normale "Riapri TermoAllarme per continuare il monitoraggio". Riaprendo l'app riparte per altre 8 ore. Se riapri l'app prima di 7 ore viene riusata quella in corso.
+- In Impostazioni c'è anche il pulsante **Avvia/Ferma**.
+
+## Aggiornamento in background
+
+L'app usa solo la modalità **Background fetch**: chiede a iOS di controllare circa ogni 15 minuti (stessa logica dell'azione di Comandi Rapidi: notifiche, ritorno a Normale, widget e Live Activity). **È iOS a decidere se e quando eseguirlo: non è garantito** (dipende da uso dell'app, batteria, Risparmio energetico, Aggiorna app in background attivo). Le automazioni di Comandi Rapidi restano il controllo affidabile.
+
 ## Controllo automatico con Comandi Rapidi
 
 Con l'app chiusa iOS non permette controlli continui: il controllo lo fa l'azione **TermoAllarme › Controlla temperatura iPhone**, avviata da automazioni personali.
+
+In Impostazioni › **Automazioni consigliate** c'è l'elenco da spuntare man mano che le crei (Caricatore collegato; Batteria sale sopra 30…90%; orari al sole 12:00…17:00), con l'azione da usare per ognuna, e il pulsante **Apri Comandi Rapidi**.
 
 Per ogni automazione:
 1. Apri **Comandi Rapidi** › **Automazione** › **+** (Nuova automazione).
@@ -89,7 +127,7 @@ Per ogni automazione:
    - **Ora del giorno**, una per ogni orario in cui il telefono sta al sole (es. 12:00, 13:00 … 17:00).
 3. Seleziona **Esegui immediatamente** e disattiva **Notifica quando eseguito**.
 4. Avanti › **Nuova automazione vuota** › Aggiungi azione:
-   - se hai aggiunto il **comando rapido condiviso** di TermoAllarme (pulsante "Aggiungi comando rapido" nell'app): **Esegui comando rapido** › scegli quel comando;
+   - se hai aggiunto il **comando rapido condiviso** (pulsante "Aggiungi comando rapido" nell'app): **Esegui comando rapido** › **TermoAllarme – Controllo**;
    - altrimenti: cerca **TermoAllarme** › **Controlla temperatura iPhone**.
 
    Fine.
@@ -113,11 +151,15 @@ Si può anche dire a Siri: "Controlla temperatura con TermoAllarme".
 - **Soglia allarme**: Caldo / Molto caldo / Critico (predefinito Molto caldo).
 - **Tieni lo schermo acceso**: a schermo bloccato l'app non controlla la temperatura.
 - **Prova allarme** e **Prova notifica** (la notifica arriva dopo 5 secondi).
+- **Monitoraggio sulla schermata di blocco** (Live Activity) con pulsante Avvia/Ferma.
+- **Aggiornamento in background**: spiegazione dei limiti (deciso da iOS, non garantito).
+- **Automazioni consigliate** con caselle da spuntare e pulsante Apri Comandi Rapidi.
 
 ## Sviluppo
 
 - Swift/SwiftUI, iOS 26+, solo iPhone verticale, nessuna libreria esterna.
 - `project.yml` (XcodeGen) genera il progetto; il workflow `.github/workflows/build.yml` gira su un Mac di GitHub: test unitari sul simulatore, compilazione e `.ipa` non firmato come artifact.
-- Logica separata dall'interfaccia in `Shared/Logic` (soglie, allarme, controllo da Comandi Rapidi), testata in `Tests/`.
+- Logica separata dall'interfaccia in `Shared/Logic` (soglie, allarme, controllo da Comandi Rapidi e in background, regole della Live Activity), testata in `Tests/`.
+- Modalità in background: solo `fetch`. Tutti i dati condivisi passano da `SharedStore`; App Groups pronti ma disattivati (`AppConfig.appGroupEnabled = false`, entitlement non collegati: vedi CLAUDE.md).
 - Screenshot: `tools/screenshots.sh`, con argomenti di avvio (`-ScreenshotLevel` ecc.) compilati solo in Debug: non esistono nell'.ipa (il workflow lo verifica).
 - Suoni e icona sono generati da `tools/make_sounds.py` e `tools/make_icon.py` (nessun diritto d'autore).
